@@ -1,13 +1,13 @@
 class Tmux < Formula
   desc "Terminal multiplexer with personal OSC7501 patches"
   homepage "https://github.com/cosgroveb/tmux"
-  url "https://github.com/cosgroveb/tmux/releases/download/personal-2026.11.12.9.1/tmux-2026.11.12.9.1.tar.gz"
-  sha256 "446502a9616b61023b79f4fdb6e527a848ac52e654265ee823d912a55a809bbd"
+  url "https://github.com/cosgroveb/tmux/releases/download/personal-2026.11.13.16.2/tmux-2026.11.13.16.2.tar.gz"
+  sha256 "75ceff50b275c7173d419c69f17f1190c132b8bda99c22e99ff7049c53036d1b"
   license "ISC"
 
   bottle do
-    root_url "https://github.com/cosgroveb/tmux/releases/download/personal-2026.11.12.9.1"
-    sha256 cellar: :any, arm64_tahoe: "cff6e6af832109f6dd1d3859dec28dd35422b40109e2fdc0cd3dfc3f0c65e286"
+    root_url "https://github.com/cosgroveb/tmux/releases/download/personal-2026.11.13.16.2"
+    sha256 cellar: :any, arm64_tahoe: "b7e5984513b6bf0fb2bc54a73af147338d8a15132806387a3fd1ad1f41a301db"
   end
 
   depends_on "autoconf" => :build
@@ -25,7 +25,7 @@ class Tmux < Formula
     system "make", "install"
     pkgshare.install "COPYING"
     (pkgshare/"personal-build.json").write <<~JSON
-      {"source_sha":"07e316b1a383b78fee2be6fba69bd0a5d1848b2e","upstream_sha":"a73616d781f2af13085691c741cfb0780d365328","version":"2026.11.12.9.1","target":"macos-26-arm64"}
+      {"source_sha":"40b83a6efdc175a140722d7e9ed3dfc2c2c67204","upstream_sha":"d56d72094d3ace7a25330bba8a8392ff66083a09","version":"2026.11.13.16.2","target":"macos-26-arm64"}
     JSON
   end
 
@@ -33,6 +33,6 @@ class Tmux < Formula
     assert_equal "tmux next-3.9", shell_output("#{bin}/tmux -V").strip
     identity = JSON.parse((pkgshare/"personal-build.json").read)
     assert_equal version.to_s, identity.fetch("version")
-    assert_equal "07e316b1a383b78fee2be6fba69bd0a5d1848b2e", identity.fetch("source_sha")
+    assert_equal "40b83a6efdc175a140722d7e9ed3dfc2c2c67204", identity.fetch("source_sha")
   end
 end
